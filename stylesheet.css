@@ -139,9 +139,22 @@ main > section { margin-top: 44px; }
 .talk-row .talk-date { text-align: right; }
 .cv-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 17px 0; }
 .cv-row-group { grid-template-columns: 120px minmax(0, 1fr); }
+.cv-row-with-details { align-items: start; }
 .cv-row + .cv-row { border-top: 1px solid var(--line); }
 .cv-entries { display: flex; flex-direction: column; gap: 14px; }
+.cv-row-with-details .cv-entries { gap: 10px; }
 .cv-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+.cv-patents-label { margin: 0 0 8px; font-size: .8125rem; font-weight: 700; color: var(--muted); }
+.cv-patent-list { list-style: none; margin: 0 0 2px; padding: 2px 0 2px 14px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.cv-patent-title { margin: 0; font-size: .84375rem; line-height: 1.4; color: var(--ink); }
+.cv-patent-inventors { margin: 2px 0 0; font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+.cv-patent-inventors strong { color: var(--ink); font-weight: 700; }
+.cv-patent-meta { margin: 2px 0 0; font-size: .78125rem; line-height: 1.45; color: var(--muted); }
+.name-highlight { display: inline-block; padding: 0 3px; border-radius: 3px; background: var(--duck-wash); border-bottom: 1.5px solid var(--duck-accent); color: var(--ink); }
+.name-callout { position: relative; width: fit-content; max-width: 100%; margin: 8px 0 4px; padding: 5px 10px; border: 1px solid #ebd1b0; border-radius: 5px; background: var(--duck-wash); color: #5c3a1a; font-size: .78125rem; line-height: 1.45; }
+.name-callout::before, .name-callout::after { content: ""; position: absolute; left: 171px; transform: translateX(-50%); width: 0; height: 0; border-style: solid; }
+.name-callout::before { bottom: 100%; border-width: 0 6px 6px 6px; border-color: transparent transparent #ebd1b0 transparent; }
+.name-callout::after { bottom: calc(100% - 1px); border-width: 0 5px 5px 5px; border-color: transparent transparent var(--duck-wash) transparent; }
 .cv-logo { width: 120px; height: 60px; display: flex; align-items: center; justify-content: center; }
 .cv-logo img { max-width: 100%; max-height: 100%; }
 .cv-title { font-weight: 700; font-size: .9375rem; }
@@ -206,6 +219,7 @@ footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 4
   .talk-row .talk-date { text-align: left; }
   .section-heading { flex-wrap: wrap; gap: 0 12px; }
   .section-heading .secondary-link { margin-bottom: 10px; }
+  .name-callout::before, .name-callout::after { display: none; }
   footer { flex-direction: column; gap: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
